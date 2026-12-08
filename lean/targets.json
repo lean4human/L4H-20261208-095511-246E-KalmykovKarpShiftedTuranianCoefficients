@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-095511-246E-KalmykovKarpShiftedTuranianCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For parameter vectors $\\mathbf a=(a_1,\\ldots,a_p)$ and $\\mathbf b=(b_1,\\ldots,b_q)$, define the Gamma product ratio and the series of equation (10).\n\n$$\nc(t)=\\frac{\\prod_{i=1}^{p}\\Gamma(a_i+t)}\n{\\prod_{j=1}^{q}\\Gamma(b_j+t)},\\qquad\nf(\\mu;x)=\\sum_{n=0}^{\\infty}c(\\mu+n)\\frac{x^n}{n!}.\n$$\n\nEquation (9) defines the generalized Turánian and its Taylor coefficients.\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)\n-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n=\\sum_{m=0}^{\\infty}\\delta_m x^m.\n$$\n\nIn particular, the coefficient of degree $m$ is given by the Cauchy product.\n\n$$\n\\delta_m=\\sum_{k=0}^{m}\n\\frac{c(\\mu+\\alpha+k)c(\\mu+\\beta+m-k)\n-c(\\mu+k)c(\\mu+\\alpha+\\beta+m-k)}{k!(m-k)!}.\n$$\n\nUnder the assumptions below, must $\\delta_m\\ge 0$ hold for every $m\\in\\mathbb N_0$?",
+          "title": "Kalmykov–Karp Conjecture 1 on Nonnegative Shifted Turánian Coefficients for p ≤ q",
+          "value": "Nonnegative Taylor coefficients imply the Turán inequality at nonnegative arguments. The coefficient clause asks whether a base shift of at least one extends Theorem 3 from its integer-shift setting to real shifts."
+        },
+        "zh": {
+          "statement": "给定参数向量 $\\mathbf a=(a_1,\\ldots,a_p)$ 和 $\\mathbf b=(b_1,\\ldots,b_q)$，定义伽马函数乘积之比及式 (10) 的级数。\n\n$$\nc(t)=\\frac{\\prod_{i=1}^{p}\\Gamma(a_i+t)}\n{\\prod_{j=1}^{q}\\Gamma(b_j+t)},\\qquad\nf(\\mu;x)=\\sum_{n=0}^{\\infty}c(\\mu+n)\\frac{x^n}{n!}.\n$$\n\n式 (9) 定义广义图兰式及其泰勒系数。\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)\n-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n=\\sum_{m=0}^{\\infty}\\delta_m x^m.\n$$\n\n其中，$m$ 次系数由柯西乘积给出。\n\n$$\n\\delta_m=\\sum_{k=0}^{m}\n\\frac{c(\\mu+\\alpha+k)c(\\mu+\\beta+m-k)\n-c(\\mu+k)c(\\mu+\\alpha+\\beta+m-k)}{k!(m-k)!}.\n$$\n\n在下列假设下，是否对每个 $m\\in\\mathbb N_0$ 都有 $\\delta_m\\ge 0$？",
+          "title": "Kalmykov–Karp 猜想 1 中 p ≤ q 时移位图兰式系数的非负性",
+          "value": "泰勒系数非负可推出非负自变量上的图兰不等式。该系数命题询问，当基参数至少为一时，定理 3 的整数移位结论能否推广到实数移位。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "arXiv:1611.06724v1, §3, p. 6, Conjecture 1 and the preceding symmetry paragraph. The p ≤ q coefficient clause of Theorem 3 and equations (9), (10), and (13) are on p. 5. arXiv:1611.06724v1，第 3 节第 6 页猜想 1 及其前一段的移位对称性说明。第 5 页定理 3 中 p ≤ q 的系数结论与式 (9)、(10)、(13)。",
+        "path": "README.md",
+        "prior_credit": "Kalmykov and Karp posed the extension in arXiv:1611.06724v1 and established the integer-shift case under the conditions of Theorem 3. The pinned TrureTuring development gives a verified counterexample with an empty numerator in Result.result and proves the strict degree-one inequality in Result.half_parameter_family_neg (revision 319003fd4fb142c40fd66dcc33ac1295944461b1). The submission derives a nonempty numerator witness by adjoining the same parameter to the numerator and denominator and verifying condition (13).",
+        "revision": "63bdb628a078208ccfe7f484c87332b31f57ce32",
+        "sha256": "8106b388f7c5ad91e4d620253cae59dacef2f0c75d80fb21ee20062126edf613"
+      },
+      "state": "preparing",
+      "target_digest": "75d9a51a9856f9cda713f21cb70e8ea83ffc34e3eb3473d8e9ace2bb56999e88"
+    }
+  }
 }
