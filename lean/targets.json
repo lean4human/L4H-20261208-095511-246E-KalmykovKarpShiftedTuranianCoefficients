@@ -24,6 +24,30 @@
           "value": "泰勒系数非负可推出非负自变量上的图兰不等式。该系数命题询问，当基参数至少为一时，定理 3 的整数移位结论能否推广到实数移位。"
         }
       },
+      "review": {
+        "boundary_cases": "At μ=1 and α=β=1/2 both shifts obey the orientation. Independent Lean elaboration confirms invariance under exchange of the two real shifts and equivalence to quantification over all nonnegative pairs.",
+        "correspondence": {
+          "conclusion": "Every Taylor coefficient δ_m is nonnegative.",
+          "correspondence": "The authors ask whether the p ≤ q coefficient conclusion of Theorem 3 extends to real nonnegative shifts at μ ≥ 1. Both translations retain that conclusion and the full ratio-chain hypotheses. Shift symmetry gives an equivalent oriented form. The frozen statement documents the §2 and §3 readings of an empty numerator. The independent Lean disproof exhibits a nonempty numerator, so the counterexample survives either reading.",
+          "definitions": "Equation (10) supplies the shifted Gamma ratio and Eq. (9) supplies the finite Cauchy coefficient.",
+          "hypotheses": "The parameter entries are positive, p≤q, and (13) is the complete elementary symmetric ratio chain. The base parameter is at least one and the shifts are real and nonnegative.",
+          "reviewer": "site-review-YlvqE69FeyHvIAgG5r3kN-3MJ2UBG1HhchbyAMYIG-Y",
+          "scope": "The target covers the coefficient clause of Conjecture 1 under (13). The function claim, the opposite branch under (12), and the two-block claims have their own conclusions.",
+          "source_statement": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1, §3, p. 6, Conjecture 1 and the preceding shift-exchange paragraph, with Theorem 3 and equations (9), (10), and (13) on p. 5."
+        },
+        "dependencies": "The frozen proposition uses Mathlib's real Gamma function and multiset elementary symmetric polynomials. The separate Lean disproof uses the pinned TrureTuring coefficient family to construct a witness with a nonempty numerator.",
+        "domains": "Lengths and degrees are nonnegative integers. Gamma factors are evaluated only at positive arguments. The frozen empty-product convention and orientation are explicit.",
+        "evidence": {
+          "audit_sha256": "e79375ae3ac020e80f34cf92f96b9216e0e87e2ae3c762e30c9f024055d3352f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75e1162fc0b4e055cd037be15607b91073fa945948f60e53a6d55f80face97d0"
+        },
+        "nonvacuity": "Take p=1 and q=7 and every vector entry equal to 1/2. Equation (13) reads (1/2)^6 ≤ 7(1/2)^6. Cancelling the common positive Gamma factor reduces the coefficients to those of the six-denominator-parameter example with an empty numerator.",
+        "preparer": "site-publication-63bdb628a078208ccfe7f484c87332b31f57ce32",
+        "reviewer": "site-review-YlvqE69FeyHvIAgG5r3kN-3MJ2UBG1HhchbyAMYIG-Y",
+        "source_sha256": "8106b388f7c5ad91e4d620253cae59dacef2f0c75d80fb21ee20062126edf613",
+        "target_digest": "75d9a51a9856f9cda713f21cb70e8ea83ffc34e3eb3473d8e9ace2bb56999e88"
+      },
       "source": {
         "authors": [
           "S. I. Kalmykov",
@@ -35,7 +59,7 @@
         "revision": "63bdb628a078208ccfe7f484c87332b31f57ce32",
         "sha256": "8106b388f7c5ad91e4d620253cae59dacef2f0c75d80fb21ee20062126edf613"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "75d9a51a9856f9cda713f21cb70e8ea83ffc34e3eb3473d8e9ace2bb56999e88"
     }
   }
