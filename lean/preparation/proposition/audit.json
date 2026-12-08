@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty product is one. At positive arguments all denominator Gamma factors are strictly positive.",
+      "clause": "gamma-product-ratio",
+      "conclusion": "kkGammaRatio implements the ratio c(t) used in each Cauchy summand.",
+      "definitions": "The numerator and denominator are products of real Gamma values over Fin p and Fin q. Equation (10) multiplies the ratio at t=μ+n by x^n/n!.",
+      "dependencies": "The frozen proposition uses Mathlib's real Gamma function and multiset elementary symmetric polynomials. The separate Lean disproof uses the pinned TrureTuring coefficient family to construct a witness with a nonempty numerator.",
+      "hypotheses": "Vector entries are strictly positive. The arguments in the target have t≥1.",
+      "nonvacuity": "Take p=1 and q=7 and every vector entry equal to 1/2. Equation (13) reads (1/2)^6 ≤ 7(1/2)^6. Cancelling the common positive Gamma factor reduces the coefficients to those of the six-denominator-parameter example with an empty numerator.",
+      "quantifiers": "The ratio is defined for indexed parameter vectors of lengths p and q and a real argument t.",
+      "scope_and_credit": "Equation (10), arXiv:1611.06724v1, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the sum are included. At m=0 there is one summand, with both factorials equal to one.",
+      "clause": "cauchy-coefficient",
+      "conclusion": "kkTuranCoeff is exactly δ_m from (9) and (10).",
+      "definitions": "The product at shifts α and β precedes subtraction of the product at shifts 0 and α+β. Each difference is divided by k! times (m−k)!.",
+      "dependencies": "The frozen proposition uses Mathlib's real Gamma function and multiset elementary symmetric polynomials. The separate Lean disproof uses the pinned TrureTuring coefficient family to construct a witness with a nonempty numerator.",
+      "hypotheses": "The branch p≤q gives convergence of the hypergeometric series, and the Cauchy coefficient itself is finite.",
+      "nonvacuity": "At m=1 the two endpoints give a strictly negative coefficient at the nonempty witness.",
+      "quantifiers": "Each m ranges over all nonnegative integers. Finset.range (m + 1) sums k from 0 to m.",
+      "scope_and_credit": "Equations (9) and (10), arXiv:1611.06724v1, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chain is vacuous at p=0 under the frozen convention. Section 2 introduces nonemptiness while discussing (3). Section 3 gives no explicit lower bound on p.",
+      "clause": "symmetric-ratio-chain",
+      "conclusion": "The last ratio is e_(q−p)(b) and every comparison is in the direction printed in (13).",
+      "definitions": "Mapping the multiset of indices to the values retains multiplicities. The symmetric polynomial of degree zero equals one.",
+      "dependencies": "The frozen proposition uses Mathlib's real Gamma function and multiset elementary symmetric polynomials. The separate Lean disproof uses the pinned TrureTuring coefficient family to construct a witness with a nonempty numerator.",
+      "hypotheses": "With positive entries and p≤q, denominators in every comparison are positive and the subtraction indices are ordinary nonnegative indices.",
+      "nonvacuity": "Take p=1 and q=7 and every vector entry equal to 1/2. Equation (13) reads (1/2)^6 ≤ 7(1/2)^6. Cancelling the common positive Gamma factor reduces the coefficients to those of the six-denominator-parameter example with an empty numerator.",
+      "quantifiers": "The chain compares consecutive ratios for each natural j<p with p≤q.",
+      "scope_and_credit": "Equation (13) and the p≤q clause of Theorem 3, arXiv:1611.06724v1, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target includes μ=1, zero shifts, degree zero and p=q.",
+      "clause": "real-shifts-and-nonnegative-sign",
+      "conclusion": "For every m the asserted sign is δ_m≥0. This is the coefficient assertion of the p≤q branch.",
+      "definitions": "Reversing the Cauchy index k↔m−k exchanges the first pair of factors. The second product depends on α+β.",
+      "dependencies": "The frozen proposition uses Mathlib's real Gamma function and multiset elementary symmetric polynomials. The separate Lean disproof uses the pinned TrureTuring coefficient family to construct a witness with a nonempty numerator.",
+      "hypotheses": "The oriented target requires α≤β+1 without integrality. Ordering the smaller shift first always meets the condition.",
+      "nonvacuity": "At μ=1 and α=β=1/2 both shifts obey the orientation. Independent Lean elaboration confirms invariance under exchange of the two real shifts and equivalence to quantification over all nonnegative pairs.",
+      "quantifiers": "For every p,q and positive indexed vectors meeting the stated assumptions, take every real μ≥1, α,β≥0, and every degree m.",
+      "scope_and_credit": "Kalmykov and Karp proposed this extension in Conjecture 1, p. 6. The pinned TrureTuring result gives a counterexample and the submitted Lean proof checks the nonempty witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75e1162fc0b4e055cd037be15607b91073fa945948f60e53a6d55f80face97d0",
+  "repository": "lean4human/L4H-20261208-095511-246E-KalmykovKarpShiftedTuranianCoefficients",
+  "reviewer_operation": "site-review-YlvqE69FeyHvIAgG5r3kN-3MJ2UBG1HhchbyAMYIG-Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors ask whether the p ≤ q coefficient conclusion of Theorem 3 extends to real nonnegative shifts at μ ≥ 1. Both translations retain that conclusion and the full ratio-chain hypotheses. Shift symmetry gives an equivalent oriented form. The frozen statement documents the §2 and §3 readings of an empty numerator. The independent Lean disproof exhibits a nonempty numerator, so the counterexample survives either reading. S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1, §3, p. 6, Conjecture 1 and the preceding shift-exchange paragraph, with Theorem 3 and equations (9), (10), and (13) on p. 5.",
+  "source_digest": "8106b388f7c5ad91e4d620253cae59dacef2f0c75d80fb21ee20062126edf613",
+  "target_id": "proposition"
+}
