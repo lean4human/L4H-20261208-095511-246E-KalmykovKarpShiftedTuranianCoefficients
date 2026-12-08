@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\nc(t)=\\frac{\\prod_{i=1}^{p}\\Gamma(a_i+t)}\n{\\prod_{j=1}^{q}\\Gamma(b_j+t)},\\qquad\nf(\\mu;x)=\\sum_{n=0}^{\\infty}c(\\mu+n)\\frac{x^n}{n!}.\n$$",
+      "id": "gamma-product-ratio",
+      "lean_fragment": "noncomputable def kkGammaRatio {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) (t : ℝ) : ℝ :=\n  (∏ i, Real.Gamma (a i + t)) / (∏ j, Real.Gamma (b j + t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation (9) defines the generalized Turánian and its Taylor coefficients.\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)\n-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n=\\sum_{m=0}^{\\infty}\\delta_m x^m.\n$$\n\nIn particular, the coefficient of degree $m$ is given by the Cauchy product.\n\n$$\n\\delta_m=\\sum_{k=0}^{m}\n\\frac{c(\\mu+\\alpha+k)c(\\mu+\\beta+m-k)\n-c(\\mu+k)c(\\mu+\\alpha+\\beta+m-k)}{k!(m-k)!}.\n$$",
+      "id": "cauchy-coefficient",
+      "lean_fragment": "noncomputable def kkTuranCoeff {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (m + 1),\n    (kkGammaRatio a b (μ + α + k) * kkGammaRatio a b (μ + β + ((m - k : ℕ) : ℝ)) -\n      kkGammaRatio a b (μ + k) * kkGammaRatio a b (μ + α + β + ((m - k : ℕ) : ℝ))) /\n      ((k.factorial : ℝ) * ((m - k).factorial : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{e_{q-j}(\\mathbf b)}{e_{p-j}(\\mathbf a)}\n\\le \\frac{e_{q-j-1}(\\mathbf b)}{e_{p-j-1}(\\mathbf a)}\n\\qquad (0\\le j<p).\n$$",
+      "id": "symmetric-ratio-chain",
+      "lean_fragment": "noncomputable def kkEsymm {n : ℕ} (a : Fin n → ℝ) (k : ℕ) : ℝ :=\n  ((Finset.univ : Finset (Fin n)).val.map a).esymm k\n\n/-- The consecutive inequalities of equation (13). -/\nnoncomputable def kkCond13 {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) : Prop :=\n  ∀ j : ℕ, j < p →\n    kkEsymm b (q - j) / kkEsymm a (p - j) ≤\n      kkEsymm b (q - j - 1) / kkEsymm a (p - j - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the assumptions below, must $\\delta_m\\ge 0$ hold for every $m\\in\\mathbb N_0$?",
+      "id": "real-shifts-and-nonnegative-sign",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    p ≤ q → (∀ i, 0 < a i) → (∀ j, 0 < b j) → kkCond13 a b →\n      ∀ μ α β : ℝ, 1 ≤ μ → 0 ≤ α → 0 ≤ β → α ≤ β + 1 →\n        ∀ m : ℕ, 0 ≤ kkTuranCoeff a b μ α β m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-63bdb628a078208ccfe7f484c87332b31f57ce32",
+  "reading": {
+    "en": {
+      "contribution": "The formal target retains the entire Gamma ratio, the Cauchy coefficient, the ratio chain and the real-shift quantifiers.",
+      "credit": "S. I. Kalmykov and D. B. Karp posed Conjecture 1 in arXiv:1611.06724v1 (2016). TrureTuring's pinned Result.half_parameter_family_neg and Result.result supply the later formal refutation.",
+      "motivation": "Nonnegative Taylor coefficients imply the Turán inequality at nonnegative arguments. The coefficient clause asks whether a base shift of at least one extends Theorem 3 from its integer-shift setting to real shifts.",
+      "statement": "For parameter vectors $\\mathbf a=(a_1,\\ldots,a_p)$ and $\\mathbf b=(b_1,\\ldots,b_q)$, define the Gamma product ratio and the series of equation (10).\n\n$$\nc(t)=\\frac{\\prod_{i=1}^{p}\\Gamma(a_i+t)}\n{\\prod_{j=1}^{q}\\Gamma(b_j+t)},\\qquad\nf(\\mu;x)=\\sum_{n=0}^{\\infty}c(\\mu+n)\\frac{x^n}{n!}.\n$$\n\nEquation (9) defines the generalized Turánian and its Taylor coefficients.\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)\n-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n=\\sum_{m=0}^{\\infty}\\delta_m x^m.\n$$\n\nIn particular, the coefficient of degree $m$ is given by the Cauchy product.\n\n$$\n\\delta_m=\\sum_{k=0}^{m}\n\\frac{c(\\mu+\\alpha+k)c(\\mu+\\beta+m-k)\n-c(\\mu+k)c(\\mu+\\alpha+\\beta+m-k)}{k!(m-k)!}.\n$$\n\nUnder the assumptions below, must $\\delta_m\\ge 0$ hold for every $m\\in\\mathbb N_0$?",
+      "title": "Kalmykov–Karp Conjecture 1 on Nonnegative Shifted Turánian Coefficients for p ≤ q"
+    },
+    "zh": {
+      "contribution": "形式化目标保留完整的伽马乘积比、柯西系数、初等对称多项式比值链和实移位量词。",
+      "credit": "S. I. Kalmykov 与 D. B. Karp 于 2016 年在 arXiv:1611.06724v1 提出猜想 1。后续形式化否证见 TrureTuring 固定版本的 Result.half_parameter_family_neg 与 Result.result。",
+      "motivation": "泰勒系数非负可推出非负自变量上的图兰不等式。该系数命题询问，当基参数至少为一时，定理 3 的整数移位结论能否推广到实数移位。",
+      "statement": "给定参数向量 $\\mathbf a=(a_1,\\ldots,a_p)$ 和 $\\mathbf b=(b_1,\\ldots,b_q)$，定义伽马函数乘积之比及式 (10) 的级数。\n\n$$\nc(t)=\\frac{\\prod_{i=1}^{p}\\Gamma(a_i+t)}\n{\\prod_{j=1}^{q}\\Gamma(b_j+t)},\\qquad\nf(\\mu;x)=\\sum_{n=0}^{\\infty}c(\\mu+n)\\frac{x^n}{n!}.\n$$\n\n式 (9) 定义广义图兰式及其泰勒系数。\n\n$$\n\\Delta_f(\\alpha,\\beta;x)\n=f(\\mu+\\alpha;x)f(\\mu+\\beta;x)\n-f(\\mu;x)f(\\mu+\\alpha+\\beta;x)\n=\\sum_{m=0}^{\\infty}\\delta_m x^m.\n$$\n\n其中，$m$ 次系数由柯西乘积给出。\n\n$$\n\\delta_m=\\sum_{k=0}^{m}\n\\frac{c(\\mu+\\alpha+k)c(\\mu+\\beta+m-k)\n-c(\\mu+k)c(\\mu+\\alpha+\\beta+m-k)}{k!(m-k)!}.\n$$\n\n在下列假设下，是否对每个 $m\\in\\mathbb N_0$ 都有 $\\delta_m\\ge 0$？",
+      "title": "Kalmykov–Karp 猜想 1 中 p ≤ q 时移位图兰式系数的非负性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-095511-246E-KalmykovKarpShiftedTuranianCoefficients",
+  "review_scope": {
+    "boundary_cases": "At μ=1 and α=β=1/2 both shifts obey the orientation. Independent Lean elaboration confirms invariance under exchange of the two real shifts and equivalence to quantification over all nonnegative pairs.",
+    "correspondence": {
+      "conclusion": "Every Taylor coefficient δ_m is nonnegative.",
+      "correspondence": "The authors ask whether the p ≤ q coefficient conclusion of Theorem 3 extends to real nonnegative shifts at μ ≥ 1. Both translations retain that conclusion and the full ratio-chain hypotheses. Shift symmetry gives an equivalent oriented form. The frozen statement documents the §2 and §3 readings of an empty numerator. The independent Lean disproof exhibits a nonempty numerator, so the counterexample survives either reading.",
+      "definitions": "Equation (10) supplies the shifted Gamma ratio and Eq. (9) supplies the finite Cauchy coefficient.",
+      "hypotheses": "The parameter entries are positive, p≤q, and (13) is the complete elementary symmetric ratio chain. The base parameter is at least one and the shifts are real and nonnegative.",
+      "reviewer": "site-review-YlvqE69FeyHvIAgG5r3kN-3MJ2UBG1HhchbyAMYIG-Y",
+      "scope": "The target covers the coefficient clause of Conjecture 1 under (13). The function claim, the opposite branch under (12), and the two-block claims have their own conclusions.",
+      "source_statement": "S. I. Kalmykov and D. B. Karp, arXiv:1611.06724v1, §3, p. 6, Conjecture 1 and the preceding shift-exchange paragraph, with Theorem 3 and equations (9), (10), and (13) on p. 5."
+    },
+    "dependencies": "The frozen proposition uses Mathlib's real Gamma function and multiset elementary symmetric polynomials. The separate Lean disproof uses the pinned TrureTuring coefficient family to construct a witness with a nonempty numerator.",
+    "domains": "Lengths and degrees are nonnegative integers. Gamma factors are evaluated only at positive arguments. The frozen empty-product convention and orientation are explicit.",
+    "nonvacuity": "Take p=1 and q=7 and every vector entry equal to 1/2. Equation (13) reads (1/2)^6 ≤ 7(1/2)^6. Cancelling the common positive Gamma factor reduces the coefficients to those of the six-denominator-parameter example with an empty numerator.",
+    "preparer": "site-publication-63bdb628a078208ccfe7f484c87332b31f57ce32",
+    "reviewer": "site-review-YlvqE69FeyHvIAgG5r3kN-3MJ2UBG1HhchbyAMYIG-Y",
+    "source_sha256": "8106b388f7c5ad91e4d620253cae59dacef2f0c75d80fb21ee20062126edf613",
+    "target_digest": "75d9a51a9856f9cda713f21cb70e8ea83ffc34e3eb3473d8e9ace2bb56999e88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "arXiv:1611.06724v1, §3, p. 6, Conjecture 1 and the preceding symmetry paragraph. The p ≤ q coefficient clause of Theorem 3 and equations (9), (10), and (13) are on p. 5. arXiv:1611.06724v1，第 3 节第 6 页猜想 1 及其前一段的移位对称性说明。第 5 页定理 3 中 p ≤ q 的系数结论与式 (9)、(10)、(13)。",
+    "path": "README.md",
+    "prior_credit": "Kalmykov and Karp posed the extension in arXiv:1611.06724v1 and established the integer-shift case under the conditions of Theorem 3. The pinned TrureTuring development gives a verified counterexample with an empty numerator in Result.result and proves the strict degree-one inequality in Result.half_parameter_family_neg (revision 319003fd4fb142c40fd66dcc33ac1295944461b1). The submission derives a nonempty numerator witness by adjoining the same parameter to the numerator and denominator and verifying condition (13).",
+    "revision": "63bdb628a078208ccfe7f484c87332b31f57ce32",
+    "sha256": "8106b388f7c5ad91e4d620253cae59dacef2f0c75d80fb21ee20062126edf613"
+  },
+  "source_digest": "8106b388f7c5ad91e4d620253cae59dacef2f0c75d80fb21ee20062126edf613",
+  "sources": {
+    "README.md": {
+      "sha256": "8106b388f7c5ad91e4d620253cae59dacef2f0c75d80fb21ee20062126edf613"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.RingTheory.MvPolynomial.Symmetric.Defs\n\nopen scoped BigOperators\n\n/-- The shifted Gamma product ratio from equation (10). -/\nnoncomputable def kkGammaRatio {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) (t : ℝ) : ℝ :=\n  (∏ i, Real.Gamma (a i + t)) / (∏ j, Real.Gamma (b j + t))\n\n/-- The Cauchy coefficient of degree `m` in equation (9). -/\nnoncomputable def kkTuranCoeff {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ)\n    (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ Finset.range (m + 1),\n    (kkGammaRatio a b (μ + α + k) * kkGammaRatio a b (μ + β + ((m - k : ℕ) : ℝ)) -\n      kkGammaRatio a b (μ + k) * kkGammaRatio a b (μ + α + β + ((m - k : ℕ) : ℝ))) /\n      ((k.factorial : ℝ) * ((m - k).factorial : ℝ))\n\n/-- The elementary symmetric function of the entries, with multiplicities. -/\nnoncomputable def kkEsymm {n : ℕ} (a : Fin n → ℝ) (k : ℕ) : ℝ :=\n  ((Finset.univ : Finset (Fin n)).val.map a).esymm k\n\n/-- The consecutive inequalities of equation (13). -/\nnoncomputable def kkCond13 {p q : ℕ} (a : Fin p → ℝ) (b : Fin q → ℝ) : Prop :=\n  ∀ j : ℕ, j < p →\n    kkEsymm b (q - j) / kkEsymm a (p - j) ≤\n      kkEsymm b (q - j - 1) / kkEsymm a (p - j - 1)\n\n/-- The coefficient nonnegativity assertion of Conjecture 1 for `p ≤ q`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    p ≤ q → (∀ i, 0 < a i) → (∀ j, 0 < b j) → kkCond13 a b →\n      ∀ μ α β : ℝ, 1 ≤ μ → 0 ≤ α → 0 ≤ β → α ≤ β + 1 →\n        ∀ m : ℕ, 0 ≤ kkTuranCoeff a b μ α β m\n",
+    "state": "preparing",
+    "target_digest": "75d9a51a9856f9cda713f21cb70e8ea83ffc34e3eb3473d8e9ace2bb56999e88"
+  },
+  "target_id": "proposition"
+}
